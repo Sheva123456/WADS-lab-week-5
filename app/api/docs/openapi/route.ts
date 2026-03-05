@@ -1,4 +1,4 @@
-import { NextRequest } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { getOpenApiSpec } from "@/lib/docs/openapi/spec";
 
 export async function GET(request: NextRequest) {
@@ -7,7 +7,7 @@ export async function GET(request: NextRequest) {
     request.nextUrl.origin ||
     "http://localhost:3000";
   const spec = getOpenApiSpec(baseUrl);
-  return Response.json(spec, {
+  return NextResponse.json(spec, {
     headers: {
       "Cache-Control": "no-store, max-age=0",
     },
